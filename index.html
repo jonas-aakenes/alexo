@@ -3,52 +3,552 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Logg inn | Alexo</title>
-    <meta name="description" content="Logg inn i Alexo – AI-verktøy for norske advokater.">
+    <title>Alexo | AI-verktøy for norske advokater</title>
+    <meta name="description" content="Alexo hjelper norske advokater med raske svarutkast, bedre oversikt og tryggere kvalitetssikring.">
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <link rel="apple-touch-icon" href="assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,500;8..144,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
-    <header class="site-header">
-      <a class="brand" href="https://alexo.no" aria-label="Alexo hjem">
-        <span class="brand-mark">
-          <img src="assets/alexo-logo.png" alt="">
+    <!-- LOGIN VIEW -->
+    <div class="view view-login" id="view-login">
+      <header class="topbar topbar-login">
+        <a class="brand" href="https://alexo.no" aria-label="Alexo hjem">
+          <span class="brand-mark"><img src="assets/alexo-logo.png" alt=""></span>
+          <span class="brand-name">Alexo</span>
+        </a>
+        <a class="text-button" href="https://alexo.no">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          Til alexo.no
+        </a>
+      </header>
+
+      <main class="login-layout">
+        <div class="login-grid">
+          <section class="login-hero" aria-label="Om Alexo">
+            <p class="eyebrow">For norske advokatkontorer</p>
+            <h1 class="display">Arbeid smartere.<br><span class="display-accent">Svar tryggere.</span></h1>
+            <p class="login-hero-lead">Alexo hjelper deg med forslag til klientsvar, bedre oversikt og færre feil – mens du beholder full faglig kontroll.</p>
+            <ul class="feature-list">
+              <li>
+                <span class="feature-icon"><span class="material-symbols-outlined" aria-hidden="true">edit_note</span></span>
+                <div>
+                  <strong>Svarutkast på sekunder</strong>
+                  <span>Få forslag du kan kvalitetssikre og sende.</span>
+                </div>
+              </li>
+              <li>
+                <span class="feature-icon"><span class="material-symbols-outlined" aria-hidden="true">verified_user</span></span>
+                <div>
+                  <strong>Du har kontrollen</strong>
+                  <span>AI foreslår – advokaten vurderer og godkjenner.</span>
+                </div>
+              </li>
+              <li>
+                <span class="feature-icon"><span class="material-symbols-outlined" aria-hidden="true">language</span></span>
+                <div>
+                  <strong>Bygget for norsk praksis</strong>
+                  <span>Språk og flyt tilpasset norske advokatkontorer.</span>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <section class="login-card" aria-labelledby="login-title">
+            <div class="login-card-head">
+              <p class="eyebrow">Velkommen</p>
+              <h2 id="login-title" class="headline">Logg inn</h2>
+              <p class="supporting">Fortsett til arbeidsområdet ditt i Alexo.</p>
+            </div>
+
+            <form class="form" id="login-form" novalidate>
+              <div class="field">
+                <label class="field-label" for="email">E-post</label>
+                <div class="field-input-wrap">
+                  <span class="material-symbols-outlined field-leading" aria-hidden="true">mail</span>
+                  <input class="field-input" id="email" name="email" type="email" autocomplete="email" placeholder="navn@advokatfirma.no" required>
+                </div>
+                <p class="field-error" id="email-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <div class="field-label-row">
+                  <label class="field-label" for="password">Passord</label>
+                  <button type="button" class="text-button small" id="forgot-btn">Glemt passord?</button>
+                </div>
+                <div class="field-input-wrap">
+                  <span class="material-symbols-outlined field-leading" aria-hidden="true">lock</span>
+                  <input class="field-input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Skriv inn passordet ditt" required>
+                  <button type="button" class="icon-button field-trailing" id="toggle-password" aria-label="Vis passord" aria-pressed="false">
+                    <span class="material-symbols-outlined" aria-hidden="true" id="toggle-password-icon">visibility</span>
+                  </button>
+                </div>
+                <p class="field-error" id="password-error" aria-live="polite"></p>
+              </div>
+
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+
+              <button class="button filled full" type="submit" id="login-submit">
+                <span class="button-label">Logg inn</span>
+              </button>
+            </form>
+
+            <div class="divider"><span>eller</span></div>
+
+            <button class="button outlined full" type="button" id="demo-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">play_circle</span>
+              Utforsk en demo
+            </button>
+
+            <p class="login-note">Har du ikke tilgang ennå? <a class="link" href="mailto:kontakt@alexo.no?subject=Tilgang%20til%20Alexo">Be om tilgang</a></p>
+          </section>
+        </div>
+      </main>
+
+      <footer class="footer-min">
+        <span>© 2027 Alexo</span>
+        <span class="footer-links">
+          <a href="https://alexo.no">alexo.no</a>
+          <a href="mailto:kontakt@alexo.no">kontakt@alexo.no</a>
         </span>
-        <span>Alexo</span>
-      </a>
-      <a class="back-link" href="https://alexo.no">Tilbake til alexo.no</a>
-    </header>
+      </footer>
+    </div>
 
-    <main class="login-layout">
-      <section class="login-panel" aria-labelledby="login-title">
-        <p class="eyebrow">Alexo</p>
-        <h1 id="login-title">Logg inn</h1>
-        <p class="lede">Skriv inn e-postadressen og passordet ditt for å åpne Alexo.</p>
+    <!-- APP VIEW -->
+    <div class="view view-app hidden" id="view-app">
+      <div class="app-shell">
+        <aside class="nav-rail" aria-label="Hovedmeny">
+          <div class="nav-rail-top">
+            <div class="nav-brand" aria-label="Alexo">
+              <img src="assets/alexo-logo.png" alt="Alexo" class="nav-brand-logo">
+            </div>
+            <button class="fab" id="new-draft-btn" aria-label="Nytt svarutkast" title="Nytt svarutkast">
+              <span class="material-symbols-outlined" aria-hidden="true">edit</span>
+            </button>
+          </div>
+          <nav class="nav-items">
+            <button class="nav-item active" data-page="home" aria-current="page">
+              <span class="nav-icon"><span class="material-symbols-outlined" aria-hidden="true">home</span></span>
+              <span class="nav-label">Hjem</span>
+            </button>
+            <button class="nav-item" data-page="drafts">
+              <span class="nav-icon"><span class="material-symbols-outlined" aria-hidden="true">draft</span></span>
+              <span class="nav-label">Utkast</span>
+            </button>
+            <button class="nav-item" data-page="clients">
+              <span class="nav-icon"><span class="material-symbols-outlined" aria-hidden="true">group</span></span>
+              <span class="nav-label">Klienter</span>
+            </button>
+            <button class="nav-item" data-page="settings">
+              <span class="nav-icon"><span class="material-symbols-outlined" aria-hidden="true">settings</span></span>
+              <span class="nav-label">Innstillinger</span>
+            </button>
+          </nav>
+          <div class="nav-rail-bottom">
+            <button class="nav-item" id="logout-btn">
+              <span class="nav-icon"><span class="material-symbols-outlined" aria-hidden="true">logout</span></span>
+              <span class="nav-label">Logg ut</span>
+            </button>
+          </div>
+        </aside>
 
-        <form class="login-form" id="login-form">
-          <label>
-            E-post
-            <input name="email" type="email" autocomplete="email" placeholder="navn@advokatfirma.no" required>
-          </label>
-          <label>
-            Passord
-            <input name="password" type="password" autocomplete="current-password" required>
-          </label>
-          <button class="button primary" type="submit">Logg inn</button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        <div class="app-main">
+          <header class="app-topbar">
+            <div class="app-topbar-left">
+              <button class="icon-button mobile-menu-btn" id="mobile-menu-btn" aria-label="Meny" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+              </button>
+              <div class="page-heading">
+                <p class="page-overline" id="page-overline">Arbeidsområde</p>
+                <h1 class="page-title" id="page-title">God morgen</h1>
+              </div>
+            </div>
+            <div class="app-topbar-right">
+              <div class="workspace-chip" title="Ditt arbeidsområde">
+                <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+                <span id="workspace-name">Ditt firma</span>
+              </div>
+              <button class="avatar-button" id="avatar-btn" aria-label="Konto" title="Konto">
+                <span id="avatar-initials">DA</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- HOME PAGE -->
+          <main class="page" id="page-home">
+            <section class="welcome-banner">
+              <div class="welcome-banner-text">
+                <p class="eyebrow">Kom i gang</p>
+                <h2 class="headline">Velkommen til Alexo, <span id="welcome-name">der</span></h2>
+                <p class="supporting">Sett opp arbeidsområdet ditt på noen minutter. Deretter kan du lage AI-støttede svarutkast med full kontroll.</p>
+              </div>
+              <div class="welcome-banner-art" aria-hidden="true">
+                <span class="material-symbols-outlined art-icon">auto_awesome</span>
+              </div>
+            </section>
+
+            <div class="content-grid">
+              <section class="card card-elevated onboarding-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="title">Kom i gang med Alexo</h3>
+                    <p class="supporting">Fullfør disse stegene for å komme i gang.</p>
+                  </div>
+                  <span class="progress-pill" id="progress-pill">0 av 3</span>
+                </div>
+                <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progress-bar" style="width:0%"></div></div>
+                <ul class="checklist" id="onboarding-list">
+                  <li class="check-item" data-step="firm">
+                    <button class="check-row" data-action="setup-firm">
+                      <span class="check-circle" aria-hidden="true"><span class="material-symbols-outlined">apartment</span></span>
+                      <span class="check-text">
+                        <strong>Legg til firmaet ditt</strong>
+                        <span>Tilpass Alexo til kontoret ditt.</span>
+                      </span>
+                      <span class="material-symbols-outlined check-go" aria-hidden="true">chevron_right</span>
+                    </button>
+                  </li>
+                  <li class="check-item" data-step="client">
+                    <button class="check-row" data-action="add-client">
+                      <span class="check-circle" aria-hidden="true"><span class="material-symbols-outlined">person_add</span></span>
+                      <span class="check-text">
+                        <strong>Legg til din første klient</strong>
+                        <span>Hold oversikt over hvem du skriver til.</span>
+                      </span>
+                      <span class="material-symbols-outlined check-go" aria-hidden="true">chevron_right</span>
+                    </button>
+                  </li>
+                  <li class="check-item" data-step="draft">
+                    <button class="check-row" data-action="new-draft">
+                      <span class="check-circle" aria-hidden="true"><span class="material-symbols-outlined">edit_note</span></span>
+                      <span class="check-text">
+                        <strong>Lag ditt første svarutkast</strong>
+                        <span>Se hvordan Alexo foreslår et svar du kan godkjenne.</span>
+                      </span>
+                      <span class="material-symbols-outlined check-go" aria-hidden="true">chevron_right</span>
+                    </button>
+                  </li>
+                </ul>
+              </section>
+
+              <section class="card card-outlined tips-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="title">Trygt å bruke</h3>
+                    <p class="supporting">Slik fungerer Alexo i praksis.</p>
+                  </div>
+                </div>
+                <ul class="tip-list">
+                  <li class="tip-item">
+                    <span class="material-symbols-outlined tip-icon" aria-hidden="true">lock</span>
+                    <span>Utkast deles aldri automatisk med klienter.</span>
+                  </li>
+                  <li class="tip-item">
+                    <span class="material-symbols-outlined tip-icon" aria-hidden="true">fact_check</span>
+                    <span>Du leser gjennom og godkjenner alt før utsending.</span>
+                  </li>
+                  <li class="tip-item">
+                    <span class="material-symbols-outlined tip-icon" aria-hidden="true">gavel</span>
+                    <span>Tilpasset norsk språk og advokatpraksis.</span>
+                  </li>
+                </ul>
+                <a class="text-button align-self" href="mailto:kontakt@alexo.no?subject=Sp%C3%B8rsm%C3%A5l%20om%20Alexo">
+                  Har du spørsmål?
+                  <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                </a>
+              </section>
+            </div>
+
+            <section class="section-block">
+              <div class="section-header">
+                <div>
+                  <h2 class="title">Nylige utkast</h2>
+                  <p class="supporting">Svarutkast du jobber med vises her.</p>
+                </div>
+              </div>
+              <div class="empty-state" id="drafts-empty">
+                <div class="empty-illustration" aria-hidden="true">
+                  <span class="material-symbols-outlined">draft</span>
+                </div>
+                <h3 class="title">Ingen utkast ennå</h3>
+                <p class="supporting">Når du lager et svarutkast, dukker det opp her så du enkelt kan fortsette der du slapp.</p>
+                <button class="button filled" data-action="new-draft">
+                  <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                  Lag første utkast
+                </button>
+              </div>
+              <div class="draft-list hidden" id="draft-list"></div>
+            </section>
+          </main>
+          <!-- DRAFTS PAGE -->
+          <main class="page hidden" id="page-drafts">
+            <section class="section-block">
+              <div class="section-header">
+                <div>
+                  <h2 class="title">Utkast</h2>
+                  <p class="supporting">Alle svarutkast samlet på ett sted.</p>
+                </div>
+                <button class="button filled" data-action="new-draft">
+                  <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                  Nytt utkast
+                </button>
+              </div>
+              <div class="empty-state" id="drafts-page-empty">
+                <div class="empty-illustration" aria-hidden="true">
+                  <span class="material-symbols-outlined">draft</span>
+                </div>
+                <h3 class="title">Ingen utkast ennå</h3>
+                <p class="supporting">Lag et svarutkast for å se hvordan Alexo kan hjelpe deg å svare klienter raskere.</p>
+                <button class="button filled" data-action="new-draft">
+                  <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                  Lag nytt utkast
+                </button>
+              </div>
+              <div class="draft-list hidden" id="draft-list-full"></div>
+            </section>
+          </main>
+
+          <!-- CLIENTS PAGE -->
+          <main class="page hidden" id="page-clients">
+            <section class="section-block">
+              <div class="section-header">
+                <div>
+                  <h2 class="title">Klienter</h2>
+                  <p class="supporting">Personer og virksomheter du bistår.</p>
+                </div>
+                <button class="button filled" data-action="add-client">
+                  <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+                  Legg til klient
+                </button>
+              </div>
+              <div class="empty-state" id="clients-empty">
+                <div class="empty-illustration" aria-hidden="true">
+                  <span class="material-symbols-outlined">group</span>
+                </div>
+                <h3 class="title">Ingen klienter ennå</h3>
+                <p class="supporting">Legg til klienter for å holde orden på dialogen og lage målrettede svarutkast.</p>
+                <button class="button filled" data-action="add-client">
+                  <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+                  Legg til klient
+                </button>
+              </div>
+              <div class="client-list hidden" id="client-list"></div>
+            </section>
+          </main>
+
+          <!-- SETTINGS PAGE -->
+          <main class="page hidden" id="page-settings">
+            <section class="section-block narrow">
+              <div class="section-header">
+                <div>
+                  <h2 class="title">Innstillinger</h2>
+                  <p class="supporting">Administrer kontoen og arbeidsområdet ditt.</p>
+                </div>
+              </div>
+
+              <div class="settings-group card card-outlined">
+                <div class="settings-group-header">
+                  <span class="material-symbols-outlined" aria-hidden="true">person</span>
+                  <h3 class="title">Profil</h3>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-meta">
+                    <span class="setting-label">Navn</span>
+                    <span class="setting-value" id="settings-name">–</span>
+                  </div>
+                  <button class="text-button" data-action="edit-profile">Rediger</button>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-meta">
+                    <span class="setting-label">E-post</span>
+                    <span class="setting-value" id="settings-email">–</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="settings-group card card-outlined">
+                <div class="settings-group-header">
+                  <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+                  <h3 class="title">Arbeidsområde</h3>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-meta">
+                    <span class="setting-label">Firma</span>
+                    <span class="setting-value" id="settings-firm">Ikke satt opp ennå</span>
+                  </div>
+                  <button class="text-button" data-action="setup-firm">Endre</button>
+                </div>
+              </div>
+
+              <div class="settings-group card card-outlined">
+                <div class="settings-group-header">
+                  <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                  <h3 class="title">Om Alexo</h3>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-meta">
+                    <span class="setting-label">Versjon</span>
+                    <span class="setting-value">Forhåndsvisning</span>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-meta">
+                    <span class="setting-label">Kontakt</span>
+                    <span class="setting-value"><a class="link" href="mailto:kontakt@alexo.no">kontakt@alexo.no</a></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+      <!-- mobile nav scrim -->
+      <div class="scrim hidden" id="nav-scrim"></div>
+    </div>
+
+    <!-- DIALOG: NEW DRAFT -->
+    <div class="dialog-backdrop hidden" id="dialog-draft" role="dialog" aria-modal="true" aria-labelledby="dialog-draft-title">
+      <div class="dialog">
+        <div class="dialog-header">
+          <div class="dialog-icon"><span class="material-symbols-outlined" aria-hidden="true">edit_note</span></div>
+          <div>
+            <h2 class="headline" id="dialog-draft-title">Nytt svarutkast</h2>
+            <p class="supporting">Beskriv hva klienten trenger hjelp med, så lager Alexo et forslag du kan redigere.</p>
+          </div>
+        </div>
+        <form class="form" id="draft-form">
+          <div class="field">
+            <label class="field-label" for="draft-client">Klient (valgfritt)</label>
+            <div class="field-input-wrap">
+              <span class="material-symbols-outlined field-leading" aria-hidden="true">person</span>
+              <input class="field-input" id="draft-client" name="client" type="text" placeholder="F.eks. Ola Nordmann">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="draft-subject">Emne</label>
+            <div class="field-input-wrap">
+              <span class="material-symbols-outlined field-leading" aria-hidden="true">subject</span>
+              <input class="field-input" id="draft-subject" name="subject" type="text" placeholder="F.eks. Svar på spørsmål om kontrakt" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="draft-context">Hva gjelder det?</label>
+            <textarea class="field-input field-textarea" id="draft-context" name="context" rows="4" placeholder="Skriv kort hva klienten har spurt om, eller lim inn meldingen du vil svare på…"></textarea>
+            <p class="field-hint">Alexo bruker dette til å foreslå et svar. Du kontrollerer alltid det endelige innholdet.</p>
+          </div>
+          <div class="dialog-actions">
+            <button type="button" class="button text" data-close-dialog="dialog-draft">Avbryt</button>
+            <button type="submit" class="button filled">
+              <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
+              Lag utkast
+            </button>
+          </div>
         </form>
+      </div>
+    </div>
+    <!-- DIALOG: ADD CLIENT -->
+    <div class="dialog-backdrop hidden" id="dialog-client" role="dialog" aria-modal="true" aria-labelledby="dialog-client-title">
+      <div class="dialog">
+        <div class="dialog-header">
+          <div class="dialog-icon"><span class="material-symbols-outlined" aria-hidden="true">person_add</span></div>
+          <div>
+            <h2 class="headline" id="dialog-client-title">Legg til klient</h2>
+            <p class="supporting">Lagre en klient slik at du enkelt kan finne dem igjen.</p>
+          </div>
+        </div>
+        <form class="form" id="client-form">
+          <div class="field">
+            <label class="field-label" for="client-name">Navn</label>
+            <div class="field-input-wrap">
+              <span class="material-symbols-outlined field-leading" aria-hidden="true">person</span>
+              <input class="field-input" id="client-name" name="name" type="text" placeholder="Fullt navn eller firmanavn" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="client-email">E-post (valgfritt)</label>
+            <div class="field-input-wrap">
+              <span class="material-symbols-outlined field-leading" aria-hidden="true">mail</span>
+              <input class="field-input" id="client-email" name="email" type="email" placeholder="klient@epost.no">
+            </div>
+          </div>
+          <div class="dialog-actions">
+            <button type="button" class="button text" data-close-dialog="dialog-client">Avbryt</button>
+            <button type="submit" class="button filled">Lagre klient</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
-        <p class="help-text">
-          Har du ikke tilgang ennå? <a href="mailto:kontakt@alexo.no">Kontakt oss</a>.
-        </p>
-      </section>
-    </main>
+    <!-- DIALOG: SETUP FIRM / PROFILE -->
+    <div class="dialog-backdrop hidden" id="dialog-firm" role="dialog" aria-modal="true" aria-labelledby="dialog-firm-title">
+      <div class="dialog">
+        <div class="dialog-header">
+          <div class="dialog-icon"><span class="material-symbols-outlined" aria-hidden="true">apartment</span></div>
+          <div>
+            <h2 class="headline" id="dialog-firm-title">Sett opp arbeidsområdet</h2>
+            <p class="supporting">Fortell oss litt om deg og firmaet ditt.</p>
+          </div>
+        </div>
+        <form class="form" id="firm-form">
+          <div class="field">
+            <label class="field-label" for="firm-name">Firmanavn</label>
+            <div class="field-input-wrap">
+              <span class="material-symbols-outlined field-leading" aria-hidden="true">apartment</span>
+              <input class="field-input" id="firm-name" name="firm" type="text" placeholder="F.eks. Nordmann Advokatfirma" required>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="user-name">Ditt navn</label>
+            <div class="field-input-wrap">
+              <span class="material-symbols-outlined field-leading" aria-hidden="true">badge</span>
+              <input class="field-input" id="user-name" name="name" type="text" placeholder="Fornavn Etternavn" required>
+            </div>
+          </div>
+          <div class="dialog-actions">
+            <button type="button" class="button text" data-close-dialog="dialog-firm">Avbryt</button>
+            <button type="submit" class="button filled">Lagre</button>
+          </div>
+        </form>
+      </div>
+    </div>
 
-    <footer class="site-footer">
-      <span>Alexo</span>
-      <span>AI-verktøy for norske advokater</span>
-    </footer>
+    <!-- DIALOG: VIEW DRAFT -->
+    <div class="dialog-backdrop hidden" id="dialog-view-draft" role="dialog" aria-modal="true" aria-labelledby="dialog-view-draft-title">
+      <div class="dialog dialog-wide">
+        <div class="dialog-header">
+          <div class="dialog-icon"><span class="material-symbols-outlined" aria-hidden="true">draft</span></div>
+          <div class="dialog-header-grow">
+            <p class="eyebrow">Svarutkast</p>
+            <h2 class="headline" id="dialog-view-draft-title">Utkast</h2>
+            <p class="supporting" id="view-draft-meta"></p>
+          </div>
+        </div>
+        <div class="draft-preview">
+          <div class="draft-preview-bar">
+            <span class="draft-preview-label"><span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span> Forslag fra Alexo</span>
+            <span class="status-badge">Utkast</span>
+          </div>
+          <div class="draft-preview-body" id="view-draft-body"></div>
+        </div>
+        <p class="draft-disclaimer"><span class="material-symbols-outlined" aria-hidden="true">info</span> Dette er et forslag. Les alltid gjennom og tilpass innholdet før du sender det til klienten.</p>
+        <div class="dialog-actions">
+          <button type="button" class="button text" id="delete-draft-btn">Slett</button>
+          <div class="dialog-actions-right">
+            <button type="button" class="button text" data-close-dialog="dialog-view-draft">Lukk</button>
+            <button type="button" class="button filled" id="copy-draft-btn">
+              <span class="material-symbols-outlined" aria-hidden="true">content_copy</span>
+              Kopier tekst
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="snackbar hidden" id="snackbar" role="status" aria-live="polite"></div>
 
     <script src="script.js"></script>
   </body>
