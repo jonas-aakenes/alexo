@@ -21,10 +21,16 @@
           <span class="brand-mark"><img src="assets/alexo-logo.png" alt=""></span>
           <span class="brand-name">Alexo</span>
         </a>
-        <a class="text-button" href="https://alexo.no">
-          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
-          Til alexo.no
-        </a>
+        <div class="topbar-actions">
+          <a class="text-button" href="admin/">
+            <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+            Admin
+          </a>
+          <a class="text-button" href="https://alexo.no">
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+            Til alexo.no
+          </a>
+        </div>
       </header>
 
       <main class="login-layout">
@@ -147,6 +153,10 @@
               <span class="nav-icon"><span class="material-symbols-outlined" aria-hidden="true">settings</span></span>
               <span class="nav-label">Innstillinger</span>
             </button>
+            <a class="nav-item hidden" id="nav-admin" href="admin/">
+              <span class="nav-icon"><span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span></span>
+              <span class="nav-label">Admin</span>
+            </a>
           </nav>
           <div class="nav-rail-bottom">
             <button class="nav-item" id="logout-btn">
@@ -386,6 +396,31 @@
 
               <div class="settings-group card card-outlined">
                 <div class="settings-group-header">
+                  <span class="material-symbols-outlined" aria-hidden="true">apartment</span>
+                  <h3 class="title">Advokatfirmaer i Alexo</h3>
+                </div>
+                <div id="settings-firms"></div>
+              </div>
+
+              <div class="settings-group card card-outlined hidden" id="settings-admin-group">
+                <div class="settings-group-header">
+                  <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+                  <h3 class="title">Administrasjon</h3>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-meta">
+                    <span class="setting-label">Adminplattform</span>
+                    <span class="setting-value">Legg til og administrer advokatfirmaer</span>
+                  </div>
+                  <a class="text-button" href="admin/">
+                    Åpne
+                    <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </div>
+
+              <div class="settings-group card card-outlined">
+                <div class="settings-group-header">
                   <span class="material-symbols-outlined" aria-hidden="true">info</span>
                   <h3 class="title">Om Alexo</h3>
                 </div>
@@ -550,6 +585,7 @@
 
     <div class="snackbar hidden" id="snackbar" role="status" aria-live="polite"></div>
 
+    <script src="shared-data.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

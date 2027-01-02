@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Adminplattform | Alexo</title>
+    <meta name="description" content="Administrer advokatfirmaer i Alexo.">
+    <link rel="icon" type="image/png" href="../assets/favicon.png">
+    <link rel="apple-touch-icon" href="../assets/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Roboto+Flex:opsz,wght@8..144,500;8..144,600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="admin.css">
+  </head>
+  <body>
+    <!-- ADMIN LOGIN -->
+    <div class="view view-login" id="admin-login">
+      <header class="topbar topbar-login">
+        <a class="brand" href="../" aria-label="Alexo app">
+          <span class="brand-mark"><img src="../assets/alexo-logo.png" alt=""></span>
+          <span class="brand-name">Alexo</span>
+        </a>
+        <a class="text-button" href="../">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          Til appen
+        </a>
+      </header>
+
+      <main class="admin-login-layout">
+        <section class="login-card admin-login-card" aria-labelledby="admin-login-title">
+          <div class="dialog-icon" aria-hidden="true">
+            <span class="material-symbols-outlined">admin_panel_settings</span>
+          </div>
+          <p class="eyebrow">Adminplattform</p>
+          <h1 id="admin-login-title" class="headline">Logg inn som administrator</h1>
+          <p class="supporting">Administrer advokatfirmaer som har tilgang til Alexo.</p>
+
+          <form class="form" id="admin-login-form" novalidate style="margin-top: 28px;">
+            <div class="field">
+              <label class="field-label" for="admin-email">Admin-e-post</label>
+              <div class="field-input-wrap">
+                <span class="material-symbols-outlined field-leading" aria-hidden="true">mail</span>
+                <input class="field-input" id="admin-email" name="email" type="email" autocomplete="username" placeholder="jonasaake@gmail.com" required>
+              </div>
+              <p class="field-error" id="admin-email-error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <div class="field-label-row">
+                <label class="field-label" for="admin-password">Passord</label>
+                <button type="button" class="text-button small" id="admin-forgot-btn">Glemt passord?</button>
+              </div>
+              <div class="field-input-wrap">
+                <span class="material-symbols-outlined field-leading" aria-hidden="true">lock</span>
+                <input class="field-input has-trailing" id="admin-password" name="password" type="password" autocomplete="current-password" placeholder="Skriv inn passordet ditt" required>
+                <button type="button" class="icon-button field-trailing" id="admin-toggle-password" aria-label="Vis passord" aria-pressed="false">
+                  <span class="material-symbols-outlined" aria-hidden="true" id="admin-toggle-password-icon">visibility</span>
+                </button>
+              </div>
+              <p class="field-error" id="admin-password-error" aria-live="polite"></p>
+            </div>
+            <p class="form-status" id="admin-form-status" role="status" aria-live="polite"></p>
+            <button class="button filled full" type="submit">Logg inn i admin</button>
+          </form>
+
+          <p class="login-note">Kun autoriserte admin-kontoer har tilgang. <a class="link" href="mailto:jonasaake@gmail.com">Kontakt administrator</a></p>
+        </section>
+      </main>
+
+      <footer class="footer-min">
+        <span>© 2027 Alexo</span>
+        <span class="footer-links"><a href="../">Tilbake til app.alexo.no</a></span>
+      </footer>
+    </div>
+
+    <!-- ADMIN DASHBOARD -->
+    <div class="view view-app hidden" id="admin-dashboard">
+      <div class="app-shell">
+        <aside class="nav-rail" aria-label="Adminmeny">
+          <div class="nav-rail-top">
+            <div class="nav-brand"><img src="../assets/alexo-logo.png" alt="Alexo" class="nav-brand-logo"></div>
+            <button class="fab" id="admin-new-firm-btn" aria-label="Legg til advokatfirma" title="Legg til advokatfirma">
+              <span class="material-symbols-outlined" aria-hidden="true">add</span>
+            </button>
+          </div>
+          <nav class="nav-items">
+            <button class="nav-item active" data-admin-page="firms" aria-current="page">
+              <span class="nav-icon"><span class="material-symbols-outlined" aria-hidden="true">apartment</span></span>
+              <span class="nav-label">Firmaer</span>
+            </button>
+            <button class="nav-item" data-admin-page="access">
+              <span class="nav-icon"><span class="material-symbols-outlined" aria-hidden="true">key</span></span>
+              <span class="nav-label">Tilgang</span>
+            </button>
+          </nav>
+          <div class="nav-rail-bottom">
+            <button class="nav-item" id="admin-logout-btn">
+              <span class="nav-icon"><span class="material-symbols-outlined" aria-hidden="true">logout</span></span>
+              <span class="nav-label">Logg ut</span>
+            </button>
+          </div>
+        </aside>
+
+        <div class="app-main">
+          <header class="app-topbar">
+            <div class="app-topbar-left">
+              <button class="icon-button mobile-menu-btn" id="admin-mobile-menu-btn" aria-label="Meny" aria-expanded="false">
+                <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+              </button>
+              <div class="page-heading">
+                <p class="page-overline">Alexo Admin</p>
+                <h1 class="page-title" id="admin-page-title">Advokatfirmaer</h1>
+              </div>
+            </div>
+            <div class="app-topbar-right">
+              <a class="text-button" href="../">
+                <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+                Til appen
+              </a>
+              <div class="workspace-chip" title="Innlogget administrator">
+                <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+                <span id="admin-email-chip">jonasaake@gmail.com</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- FIRMS PAGE -->
+          <main class="page" id="admin-page-firms">
+            <div class="admin-kpi-row">
+              <div class="card card-outlined kpi-card">
+                <span class="kpi-label">Advokatfirmaer</span>
+                <strong class="kpi-value" id="kpi-total">0</strong>
+                <span class="kpi-sub">Registrert i Alexo</span>
+              </div>
+              <div class="card card-outlined kpi-card">
+                <span class="kpi-label">Aktive</span>
+                <strong class="kpi-value" id="kpi-active">0</strong>
+                <span class="kpi-sub">Kan bruke plattformen</span>
+              </div>
+              <div class="card card-outlined kpi-card">
+                <span class="kpi-label">Ikke aktive</span>
+                <strong class="kpi-value" id="kpi-inactive">0</strong>
+                <span class="kpi-sub">Prøveperiode eller inaktiv</span>
+              </div>
+            </div>
+
+            <section class="section-block">
+              <div class="section-header">
+                <div>
+                  <h2 class="title">Registrerte advokatfirmaer</h2>
+                  <p class="supporting">Legg til nye firmaer, oppdater kontaktinformasjon eller endre status.</p>
+                </div>
+                <button class="button filled" id="admin-add-firm-btn">
+                  <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                  Legg til advokatfirma
+                </button>
+              </div>
+
+              <div class="admin-toolbar">
+                <div class="field-input-wrap admin-search">
+                  <span class="material-symbols-outlined field-leading" aria-hidden="true">search</span>
+                  <input class="field-input" id="admin-search" type="search" placeholder="Søk etter firma, org.nr eller kontakt…" aria-label="Søk etter advokatfirma">
+                </div>
+              </div>
+
+              <div class="empty-state" id="admin-empty">
+                <div class="empty-illustration" aria-hidden="true"><span class="material-symbols-outlined">apartment</span></div>
+                <h3 class="title" id="admin-empty-title">Ingen advokatfirmaer ennå</h3>
+                <p class="supporting" id="admin-empty-text">Legg til det første advokatfirmaet for å gi dem tilgang til Alexo.</p>
+                <button class="button filled" id="admin-empty-action">
+                  <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                  Legg til advokatfirma
+                </button>
+              </div>
+
+              <div class="firm-table-wrap hidden" id="admin-firms-wrap">
+                <table class="firm-table">
+                  <thead>
+                    <tr>
+                      <th>Advokatfirma</th>
+                      <th>Org.nr</th>
+                      <th>Kontaktperson</th>
+                      <th>Sted</th>
+                      <th>Status</th>
+                      <th class="col-actions">Handlinger</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-firms-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </main>
+
+          <!-- ACCESS PAGE -->
+          <main class="page hidden" id="admin-page-access">
+            <section class="section-block narrow">
+              <div class="section-header">
+                <div>
+                  <h2 class="title">Tilgang til adminplattformen</h2>
+                  <p class="supporting">Oversikt over administrator-tilgang.</p>
+                </div>
+              </div>
+              <div class="settings-group card card-outlined">
+                <div class="settings-group-header">
+                  <span class="material-symbols-outlined" aria-hidden="true">key</span>
+                  <h3 class="title">Administratorer</h3>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-meta">
+                    <span class="setting-value">jonasaake@gmail.com</span>
+                    <span class="setting-label">Eier · Full tilgang til å legge til og administrere advokatfirmaer</span>
+                  </div>
+                  <span class="admin-role-badge">Admin</span>
+                </div>
+              </div>
+              <div class="settings-group card card-outlined">
+                <div class="settings-group-header">
+                  <span class="material-symbols-outlined" aria-hidden="true">info</span>
+                  <h3 class="title">Om tilgang</h3>
+                </div>
+                <div class="setting-row">
+                  <div class="setting-meta">
+                    <span class="setting-value">Forhåndsvisning i nettleseren</span>
+                    <span class="setting-label">Admin-tilgang og firmadata lagres lokalt i denne nettleseren inntil backend-innlogging kobles til.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </main>
+        </div>
+      </div>
+      <div class="scrim hidden" id="admin-nav-scrim"></div>
+    </div>
+HTML
+
+    <!-- DIALOG: ADD / EDIT FIRM -->
+    <div class="dialog-backdrop hidden" id="firm-dialog" role="dialog" aria-modal="true" aria-labelledby="firm-dialog-title">
+      <div class="dialog">
+        <div class="dialog-header">
+          <div class="dialog-icon"><span class="material-symbols-outlined" aria-hidden="true">apartment</span></div>
+          <div>
+            <h2 class="headline" id="firm-dialog-title">Legg til advokatfirma</h2>
+            <p class="supporting">Registrer et nytt firma som skal ha tilgang til Alexo.</p>
+          </div>
+        </div>
+        <form class="form" id="firm-form" novalidate>
+          <div class="field">
+            <label class="field-label" for="firm-name">Firmanavn</label>
+            <div class="field-input-wrap">
+              <span class="material-symbols-outlined field-leading" aria-hidden="true">apartment</span>
+              <input class="field-input" id="firm-name" name="name" type="text" placeholder="F.eks. NORDMANN ADVOKATER AS" required>
+            </div>
+            <p class="field-error" id="firm-name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="firm-org">Organisasjonsnummer (valgfritt)</label>
+            <div class="field-input-wrap">
+              <span class="material-symbols-outlined field-leading" aria-hidden="true">badge</span>
+              <input class="field-input" id="firm-org" name="orgNumber" type="text" inputmode="numeric" placeholder="9 siffer">
+            </div>
+            <p class="field-error" id="firm-org-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="field-label" for="firm-contact">Kontaktperson (valgfritt)</label>
+            <div class="field-input-wrap">
+              <span class="material-symbols-outlined field-leading" aria-hidden="true">person</span>
+              <input class="field-input" id="firm-contact" name="contactName" type="text" placeholder="F.eks. Kari Nordmann">
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="firm-email">Kontakt-e-post (valgfritt)</label>
+            <div class="field-input-wrap">
+              <span class="material-symbols-outlined field-leading" aria-hidden="true">mail</span>
+              <input class="field-input" id="firm-email" name="contactEmail" type="email" placeholder="post@firma.no">
+            </div>
+            <p class="field-error" id="firm-email-error" aria-live="polite"></p>
+          </div>
+          <div class="form-row-two">
+            <div class="field">
+              <label class="field-label" for="firm-city">Sted (valgfritt)</label>
+              <div class="field-input-wrap">
+                <span class="material-symbols-outlined field-leading" aria-hidden="true">location_on</span>
+                <input class="field-input" id="firm-city" name="city" type="text" placeholder="F.eks. Oslo">
+              </div>
+            </div>
+            <div class="field">
+              <label class="field-label" for="firm-status">Status</label>
+              <select class="field-input firm-select" id="firm-status" name="status">
+                <option value="Aktiv">Aktiv</option>
+                <option value="Prøveperiode">Prøveperiode</option>
+                <option value="Inaktiv">Inaktiv</option>
+              </select>
+            </div>
+          </div>
+          <div class="dialog-actions">
+            <button type="button" class="button text" data-close-firm-dialog>Avbryt</button>
+            <button type="submit" class="button filled" id="firm-submit-btn">Lagre advokatfirma</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="snackbar hidden" id="admin-snackbar" role="status" aria-live="polite"></div>
+
+    <script src="../shared-data.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>

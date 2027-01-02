@@ -138,6 +138,26 @@
     $("settings-email").textContent = state.user.email || "–";
     $("settings-firm").textContent = state.user.firm || "Ikke satt opp ennå";
 
+    const adminEmail = AlexoShared.getSessionEmail() || state.user.email;
+    const isAdmin = AlexoShared.isAdmin(adminEmail);
+    $("nav-admin").classList.toggle("hidden", !isAdmin);
+    $("settings-admin-group").classList.toggle("hidden", !isAdmin);
+
+    const firms = AlexoShared.getFirms();
+    $("settings-firms").innerHTML = firms.length
+      ? [...firms].sort((a, b) => a.name.localeCompare(b.name, "nb")).map((f) => `
+          <div class="setting-row">
+            <div class="setting-meta">
+              <span class="setting-value">${escapeHtml(f.name)}</span>
+              <span class="settings-firm-meta">
+                ${f.orgNumber ? `<span class="setting-label">Org.nr ${escapeHtml(f.orgNumber)}</span>` : ""}
+                ${f.city ? `<span class="setting-label">${escapeHtml(f.city)}</span>` : ""}
+                <span class="settings-firm-status">${escapeHtml(f.status || "Aktiv")}</span>
+              </span>
+            </div>
+          </div>`).join("")
+      : `<div class="setting-row"><span class="setting-value">Ingen advokatfirmaer registrert ennå</span></div>`;
+
     // onboarding
     const steps = ["firm", "client", "draft"];
     const doneCount = steps.filter((s) => state.onboarding[s]).length;
@@ -307,17 +327,31 @@
     }
     saveState();
     setSession(true);
+    AlexoShared.setSession(email);
     showApp();
-    showSnackbar("Innlogging er ikke koblet til ennå – du er i demomodus.");
+    showSnackbar(
+      AlexoShared.isAdmin(email)
+        ? "Velkommen, admin. Du har tilgang til adminplattformen."
+        : "Innlogging er ikke koblet til ennå – du er i demomodus."
+    );
   }
 
+  const DEMO_USER = {
+    name: "Kari Nordmann",
+    email: "kari@nordmannadvokater.no",
+    firm: "NORDMANN ADVOKATER AS",
+  };
+
   function enterDemo() {
-    if (!state.user.email) state.user.email = "demo@alexo.no";
-    if (!state.user.name) state.user.name = "Demo Bruker";
-    if (!state.user.firm) state.user.firm = "Eksempel Advokatfirma";
+    state.user = { ...state.user, ...DEMO_USER };
     state.onboarding.firm = true;
     if (state.clients.length === 0) {
-      state.clients.push({ id: uid(), name: "Ola Nordmann", email: "ola@example.no", createdAt: Date.now() });
+      state.clients.push({
+        id: uid(),
+        name: "Ola Nordmann",
+        email: "ola@kystbygg.no",
+        createdAt: Date.now(),
+      });
       state.onboarding.client = true;
     }
     if (state.drafts.length === 0) {
@@ -326,12 +360,14 @@
     }
     saveState();
     setSession(true);
+    AlexoShared.setSession(state.user.email);
     showApp();
-    showSnackbar("Du ser nå en demo av Alexo.");
+    showSnackbar("Du ser nå en demo av Alexo som NORDMANN ADVOKATER AS.");
   }
 
   function logout() {
     setSession(false);
+    AlexoShared.clearSession();
     showLogin();
     showSnackbar("Du er logget ut.");
   }
